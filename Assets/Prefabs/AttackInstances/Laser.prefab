@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 9161845372083157469}
   - component: {fileID: 6364535073744672875}
-  - component: {fileID: -2501668243716445509}
   m_Layer: 0
   m_Name: Laser
   m_TagString: Untagged
@@ -53,18 +52,6 @@ MonoBehaviour:
   radius: 1
   mode: 1
   feedbackSound: {fileID: 0}
---- !u!114 &-2501668243716445509
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2136457191859065192}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0777e8c685b9ded44a2cc29a4a24ebab, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AttackFollow
 --- !u!1 &2621790013209414576
 GameObject:
   m_ObjectHideFlags: 0
