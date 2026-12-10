@@ -109,5 +109,5 @@ MonoBehaviour:
   duration: 0.5
   distanceFromOrigin: 1.5
   radius: 1.5
-  mode: 1
+  mode: 0
   feedbackSound: {fileID: 8300000, guid: 74ed082b54f516fb587558c6277eb41d, type: 3}

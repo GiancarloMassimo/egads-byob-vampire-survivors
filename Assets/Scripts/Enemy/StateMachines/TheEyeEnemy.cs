@@ -28,5 +28,6 @@ public class TheEyeEnemy : EnemyStateMachine
         base.Update();
 
         distanceToPlayer = Vector2.Distance(GameManager.Instance.Player.position, transform.position);
+        Debug.Log($"dist: {distanceToPlayer}  attackDistance: {attackDistance}");
     }
 }

@@ -33,9 +33,11 @@ public class AttackSpawner : MonoBehaviour
         }
     }
 
-    public void SpawnAttackInstance(LayerMask damageLayers, Vector2 pos, Quaternion forward)
+    public void SpawnAttackInstance(LayerMask damageLayers, Vector2 pos, Quaternion forward, Transform parent = null)
     {
         var attack = GetFromPool();
+        attack.transform.SetParent(parent);
+
         attack.transform.SetPositionAndRotation(pos, forward);
 
         if (attack.TryGetComponent<IDamagesLayers>(out var layerDamage))
@@ -46,6 +48,7 @@ public class AttackSpawner : MonoBehaviour
         {
             Assert.IsTrue(false, "Add damage layers!!!!!!!!");
         }
+            
 
         attack.SetActive(true);
         activeInstances.Add(attack);
@@ -85,6 +88,7 @@ public class AttackSpawner : MonoBehaviour
     void ReturnToPool(GameObject attack)
     {
         if (!activeInstances.Remove(attack)) return; 
+        attack.transform.SetParent(null);
         attack.SetActive(false);
         inactiveInstances[prefabLookupTable[attack]].Enqueue(attack);
     }

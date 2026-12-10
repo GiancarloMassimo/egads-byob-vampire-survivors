@@ -48,7 +48,7 @@ public class SpawnAttackState : EnemyState
     void Attack()
     {
         Vector2 attackDir = (target.position - self.position).normalized;
-        attack.SpawnAttackInstance(damageLayers, self.position, Quaternion.FromToRotation(Vector2.right, attackDir));
+        attack.SpawnAttackInstance(damageLayers, self.position, Quaternion.FromToRotation(Vector2.right, attackDir), self);
     }
 
     public override void ExecutePhysics() {}
