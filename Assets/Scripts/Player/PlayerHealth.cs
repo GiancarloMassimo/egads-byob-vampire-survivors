@@ -14,6 +14,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     [SerializeField] Slider healthBarSlider;
 
     [SerializeField] AudioClip[] hurtSounds;
+    [SerializeField] GameObject deathScreen;
 
     bool isStunned;
 
@@ -36,6 +37,10 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         
         hp -= damage;
         StartCoroutine(StunAndKnockback(knockback, knockBackDuration));
+        if (hp <= 0){
+            Time.timeScale = 0;
+            deathScreen.SetActive(true);
+        }
     }
 
     void Start()
