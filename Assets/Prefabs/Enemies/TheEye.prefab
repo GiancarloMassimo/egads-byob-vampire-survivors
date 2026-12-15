@@ -111,7 +111,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb5d4de1dfc3324458f3a40a82b986a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TheEyeEnemy
-  attackDistance: 2
+  attackDistance: 5
   rotateState:
     rid: 1025556634116030552
   chaseState:
@@ -136,7 +136,7 @@ MonoBehaviour:
           m_Bits: 64
         attackSpawnerTag: laser
         maxAttacks: 1
-        attackInterval: 2
+        attackInterval: 5
         meow: {fileID: 0}
 --- !u!114 &8636384855245757830
 MonoBehaviour:

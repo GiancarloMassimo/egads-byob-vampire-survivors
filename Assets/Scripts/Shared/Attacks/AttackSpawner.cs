@@ -33,10 +33,9 @@ public class AttackSpawner : MonoBehaviour
         }
     }
 
-    public void SpawnAttackInstance(LayerMask damageLayers, Vector2 pos, Quaternion forward, Transform parent = null)
+    public void SpawnAttackInstance(LayerMask damageLayers, Vector2 pos, Quaternion forward)
     {
         var attack = GetFromPool();
-        attack.transform.SetParent(parent);
 
         attack.transform.SetPositionAndRotation(pos, forward);
 
@@ -88,7 +87,6 @@ public class AttackSpawner : MonoBehaviour
     void ReturnToPool(GameObject attack)
     {
         if (!activeInstances.Remove(attack)) return; 
-        attack.transform.SetParent(null);
         attack.SetActive(false);
         inactiveInstances[prefabLookupTable[attack]].Enqueue(attack);
     }
