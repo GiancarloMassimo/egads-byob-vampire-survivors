@@ -47,7 +47,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Laser
   knockbackForce: 0
-  damage: 2
+  damage: 3
   duration: 5
   distanceFromOrigin: 2
   target: {fileID: 8840841849291246712, guid: 774c496f7adb1c34690c1c1c7dada118, type: 3}

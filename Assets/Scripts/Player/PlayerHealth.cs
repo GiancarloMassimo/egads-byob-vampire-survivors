@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(PlayerMovement))]
@@ -12,6 +13,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     [SerializeField] float knockBackDuration;
 
     [SerializeField] Slider healthBarSlider;
+    [SerializeField] TextMeshProUGUI healthText;
 
     [SerializeField] AudioClip[] hurtSounds;
     [SerializeField] GameObject deathScreen;
@@ -52,6 +54,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     void Update()
     {
         healthBarSlider.value = hp / (float)maxHP;
+        healthText.text = $"{hp}/{maxHP}";
         
         if (isStunned)
         {
