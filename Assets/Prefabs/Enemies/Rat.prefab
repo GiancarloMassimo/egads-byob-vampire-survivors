@@ -171,6 +171,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHealth: 20
+  scoreIncrement: 5
 --- !u!114 &8374620078238199963
 MonoBehaviour:
   m_ObjectHideFlags: 0

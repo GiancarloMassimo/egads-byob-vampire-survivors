@@ -188,6 +188,8 @@ MonoBehaviour:
       type: {class: Grow, ns: , asm: Assembly-CSharp}
       data:
         growSpeed: 1
+        normalSprite: {fileID: 0}
+        growSprite: {fileID: 0}
 --- !u!114 &963191614790088937
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -201,3 +203,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHealth: 1
+  scoreIncrement: 1

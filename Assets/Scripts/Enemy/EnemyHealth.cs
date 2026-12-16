@@ -4,6 +4,7 @@ using UnityEngine;
 public class EnemyHealth : MonoBehaviour, IDamageable, IDespawnNotifier
 {
     [SerializeField] int maxHealth;
+    [SerializeField] int scoreIncrement;   
     int health;
 
     public event Action<GameObject> OnDestroyRequested;
@@ -16,6 +17,9 @@ public class EnemyHealth : MonoBehaviour, IDamageable, IDespawnNotifier
     public void TakeDamage(int damage, Vector2 _)
     {
         health -= damage;
-        if (health <= 0) OnDestroyRequested?.Invoke(gameObject);
+        if (health <= 0){
+            OnDestroyRequested?.Invoke(gameObject);
+            ScoreManager.instance.IncreaseScore(scoreIncrement);
+        }
     }
 }

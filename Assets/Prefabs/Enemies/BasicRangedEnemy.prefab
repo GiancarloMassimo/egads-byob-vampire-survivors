@@ -171,6 +171,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHealth: 10
+  scoreIncrement: 10
 --- !u!114 &1668262499727127903
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -196,6 +197,7 @@ MonoBehaviour:
       data:
         speed: 5
         stopDistance: 5.5
+        acceleration: 0
     - rid: 3444644114759417933
       type: {class: SpawnAttackState, ns: , asm: Assembly-CSharp}
       data:
@@ -205,3 +207,4 @@ MonoBehaviour:
         attackSpawnerTag: bullet
         maxAttacks: 1
         attackInterval: 1
+        meow: {fileID: 0}

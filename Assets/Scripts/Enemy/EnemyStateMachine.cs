@@ -16,7 +16,7 @@ struct Transition
 }
 
 public abstract class EnemyStateMachine : MonoBehaviour
-{    
+{ 
     EnemyState initialState;
     EnemyState currentState;
 
