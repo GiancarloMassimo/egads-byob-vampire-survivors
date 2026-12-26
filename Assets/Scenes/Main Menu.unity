@@ -701,6 +701,7 @@ GameObject:
   - component: {fileID: 1095819966}
   - component: {fileID: 1095819965}
   - component: {fileID: 1095819964}
+  - component: {fileID: 1095819967}
   m_Layer: 5
   m_Name: Play Button
   m_TagString: Untagged
@@ -771,7 +772,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1095819965}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1095819967}
+        m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
+        m_MethodName: PlayGame
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1095819965
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -810,6 +823,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1095819962}
   m_CullTransparentMesh: 1
+--- !u!114 &1095819967
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1095819962}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 061b539c7a184ea4d998720ac44e40cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MainMenuManager
 --- !u!1 &1485273121
 GameObject:
   m_ObjectHideFlags: 0
@@ -924,6 +949,7 @@ GameObject:
   - component: {fileID: 1706594869}
   - component: {fileID: 1706594868}
   - component: {fileID: 1706594867}
+  - component: {fileID: 1706594870}
   m_Layer: 5
   m_Name: Exit Button
   m_TagString: Untagged
@@ -994,7 +1020,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1706594868}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1706594870}
+        m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
+        m_MethodName: QuitGame
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1706594868
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1033,6 +1071,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1706594865}
   m_CullTransparentMesh: 1
+--- !u!114 &1706594870
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1706594865}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 061b539c7a184ea4d998720ac44e40cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MainMenuManager
 --- !u!1 &1943264258
 GameObject:
   m_ObjectHideFlags: 0
