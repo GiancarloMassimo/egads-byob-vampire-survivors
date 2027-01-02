@@ -2,6 +2,8 @@ using UnityEngine;
 using UnityEngine.Assertions;
 using System;
 using System.Collections.Generic;
+using System.Collections;
+using TMPro;
 
 using Random = UnityEngine.Random;
 
@@ -32,6 +34,10 @@ public class EnemySpawner : MonoBehaviour
 
     [SerializeField] SpawnConfiner spawnConfiner;
 
+    [SerializeField] TextMeshProUGUI waveText;
+    [SerializeField] int waveAnnounceTime;
+
+    bool startingWave = false;
     float spawnTimer = 0;
 
     readonly List<GameObject> prefabPool = new();
@@ -52,14 +58,31 @@ public class EnemySpawner : MonoBehaviour
 
     void Update()
     {
-        spawnTimer -= Time.deltaTime;
-        if (spawnTimer < 0 && activeEnemies.Count < maxEnemies)
-        {
-            int enemiesInWave = (int)enemiesPerWave.Evaluate(numSpawns++);
-            spawnTimer = spawnInterval.Evaluate(numSpawns);
+        if (startingWave) return;            // wave is being announced
+        if (activeEnemies.Count > 0) return; // enemies still alive, so wait
 
-            for (int i = 0; i < enemiesInWave; i++) SpawnEnemy();
-        }        
+        spawnTimer -= Time.deltaTime; // break only counts down once all are dead
+
+        StartCoroutine(StartWave());
+    }
+
+    IEnumerator StartWave()
+    {
+        startingWave = true;
+
+        int enemiesInWave = (int)enemiesPerWave.Evaluate(numSpawns++);
+
+        waveText.text = "Wave " + (numSpawns);
+        waveText.gameObject.SetActive(true);
+
+        yield return new WaitForSeconds(waveAnnounceTime);
+
+        waveText.gameObject.SetActive(false);
+
+        for (int i = 0; i < enemiesInWave && activeEnemies.Count < maxEnemies; i++) SpawnEnemy();
+
+        spawnTimer = spawnInterval.Evaluate(numSpawns);
+        startingWave = false;
     }
 
     void SpawnEnemy()
