@@ -58,10 +58,8 @@ public class EnemySpawner : MonoBehaviour
 
     void Update()
     {
-        if (startingWave) return;            // wave is being announced
-        if (activeEnemies.Count > 0) return; // enemies still alive, so wait
-
-        spawnTimer -= Time.deltaTime; // break only counts down once all are dead
+        if (startingWave) return;
+        if (activeEnemies.Count > 0) return;
 
         StartCoroutine(StartWave());
     }
